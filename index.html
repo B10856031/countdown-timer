@@ -46,7 +46,7 @@
     .timer-card{width:min(1500px,94vw);min-height:min(820px,86vh);padding:clamp(42px,5vw,80px);border-radius:var(--radius);background:var(--panel);box-shadow:var(--shadow);border:1px solid rgba(79,125,243,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(24px,3vh,38px);position:relative;overflow:hidden}
     .timer-card::before{content:"";position:absolute;inset:0 auto auto 0;width:100%;height:7px;background:linear-gradient(90deg,#8cb6ff,var(--accent),#89d8dc)}
     .timer-title{font-size:var(--title-size);line-height:1.15;margin:0;font-weight:800;letter-spacing:.08em;text-align:center}
-    .time-display{font-variant-numeric:tabular-nums lining-nums;white-space:nowrap;line-height:.88;font-size:var(--time-size);font-weight:760;letter-spacing:-.055em;color:var(--ink);text-align:center;cursor:text}
+    .time-display{font-variant-numeric:tabular-nums lining-nums;white-space:nowrap;line-height:.88;font-size:min(var(--time-size),var(--time-fit,1200px));font-weight:760;letter-spacing:-.055em;color:var(--ink);text-align:center;cursor:text}
     .time-display .milliseconds{font-size:calc(1em * var(--ms-scale));letter-spacing:-.02em;color:var(--accent);vertical-align:baseline}
     .progress-wrap{width:min(1120px,86vw)}
     .progress-track{height:clamp(18px,2.1vw,28px);border-radius:999px;background:var(--track);position:relative;box-shadow:inset 0 2px 5px rgba(41,58,93,.08)}
@@ -208,9 +208,9 @@
     @keyframes alertFlash{0%,100%{background:rgba(255,255,255,.98)}50%{background:color-mix(in srgb,var(--danger) 22%,white)}}
     body.focus-mode{cursor:pointer}
     body.focus-mode .topbar,body.focus-mode .timer-title,body.focus-mode .quick-row,body.focus-mode .action-stack{display:none!important}
-    body.focus-mode .timer-card{width:100vw;min-height:100dvh;border:0;border-radius:0;box-shadow:none;background:transparent;padding:6vw;gap:6vh}
+    body.focus-mode .timer-card{width:100vw!important;min-height:100dvh!important;border:0;border-radius:0;box-shadow:none;background:transparent;padding:6vw;gap:6vh}
     body.focus-mode .timer-card::before{display:none}
-    body.focus-mode .time-display{font-size:clamp(7rem,17vw,19rem)}
+    body.focus-mode .time-display{--time-size:var(--focus-time-size,304px)}
     body.focus-mode .progress-wrap{width:min(1450px,88vw)}
     body.focus-mode .app{padding:0}
     /* ---------- 按鈕滑鼠移入提示 ---------- */
@@ -240,7 +240,6 @@
     @media(max-width:760px){
       .app{padding:80px 14px 20px}
       .timer-card{width:100%;min-height:calc(100dvh - 100px);padding:34px 18px;gap:24px}
-      .time-display{font-size:clamp(3.3rem,15vw,7rem)}
       .quick-btn{min-width:calc(50% - 8px);padding:15px 12px}
       .status-pill{font-size:.78rem;padding:9px 11px}
       .time-editor-grid{grid-template-columns:1fr 1fr}
@@ -252,7 +251,6 @@
       .drawer-head{padding:13px 16px}
       .tabs{padding-top:4px;overflow-x:auto;grid-template-columns:repeat(6,minmax(52px,1fr))}
       .timer-card{padding-left:24px;padding-right:24px}
-      .time-display{font-size:clamp(3.6rem,10vw,8rem)!important}
       .quick-btn{min-width:92px}
     }
     @media(max-width:760px){
@@ -329,8 +327,13 @@
             <div class="field"><label for="fontFamily">字型版型</label><select id="fontFamily"><option value="sans">清晰黑體</option><option value="rounded">柔和圓體</option><option value="serif">典雅明體</option><option value="mono">等寬數字</option></select></div>
             <div class="field"><label for="fontWeight">文字粗細</label><div class="value-pair"><input id="fontWeight" type="range" min="400" max="900" step="50"><output id="fontWeightValue">750</output></div></div>
             <div class="field"><label for="titleSize">標題大小</label><div class="value-pair"><input id="titleSize" type="range" min="24" max="120" step="1"><output id="titleSizeValue">64px</output></div></div>
-            <div class="field"><label for="timeSize">倒數數字大小</label><div class="value-pair"><input id="timeSize" type="range" min="64" max="300" step="1"><output id="timeSizeValue">180px</output></div></div>
+            <div class="field"><label for="timeSize">一般畫面倒數數字大小</label><div class="value-pair"><input id="timeSize" type="range" min="64" max="1200" step="1"><output id="timeSizeValue">180px</output></div></div>
+            <div class="field"><label for="focusTimeSize">全螢幕倒數數字大小</label><div class="value-pair"><input id="focusTimeSize" type="range" min="64" max="1200" step="1"><output id="focusTimeSizeValue">304px</output></div></div>
+            <p class="section-note">畫面空間不足時會自動縮小數字。只顯示需要的時間單位，可讓數字放得更大。</p>
             <div class="field"><label for="millisecondScale">毫秒比例</label><div class="value-pair"><input id="millisecondScale" type="range" min="25" max="80" step="1"><output id="millisecondScaleValue">50%</output></div></div>
+            <label class="check-row"><span>顯示時</span><input id="showHours" type="checkbox" checked></label>
+            <label class="check-row"><span>顯示分</span><input id="showMinutes" type="checkbox" checked></label>
+            <label class="check-row"><span>顯示秒</span><input id="showSeconds" type="checkbox" checked></label>
             <label class="check-row"><span>顯示毫秒</span><input id="showMilliseconds" type="checkbox"></label>
             <div class="field"><label for="millisecondDigits">毫秒位數</label><select id="millisecondDigits"><option value="1">1位</option><option value="2">2位</option><option value="3">3位</option></select></div>
           </div>
@@ -542,12 +545,20 @@
     const HANDLE_STORE = "handles";
     const HANDLE_KEY = "databaseDirectory";
 
+    const TIME_DISPLAY_OPTIONS = [
+      ["showHours", "顯示時"], ["showMinutes", "顯示分"],
+      ["showSeconds", "顯示秒"], ["showMilliseconds", "顯示毫秒"]
+    ];
+
     const DEFAULT_CONFIG = {
       version: 7,
       title: "剩餘時間",
       durationMs: 900000,
       labels: { start: "開始倒數", end: "結束倒數", focus: "全螢幕倒數" },
-      typography: { family: "sans", weight: 750, titleSize: 64, timeSize: 180, millisecondScale: 50, showMilliseconds: true, millisecondDigits: 3 },
+      typography: {
+        family: "sans", weight: 750, titleSize: 64, timeSize: 180, focusTimeSize: 304, millisecondScale: 50,
+        showHours: true, showMinutes: true, showSeconds: true, showMilliseconds: true, millisecondDigits: 3
+      },
       colors: {
         background: "#f4f8ff", panel: "#ffffff", title: "#17233c", time: "#17233c", milliseconds: "#4f7df3",
         accent: "#4f7df3", primaryText: "#ffffff", quick: "#e8efff", quickText: "#315fcf",
@@ -650,7 +661,10 @@
       delete config.sound.pitch;
       delete config.sound.duration;
       config.sound.endPlaybackRate = clamp(Number(config.sound.endPlaybackRate) || 1, .25, 4);
-      config.typography.showMilliseconds = config.typography.showMilliseconds !== false;
+      TIME_DISPLAY_OPTIONS.forEach(([key]) => { config.typography[key] = config.typography[key] !== false; });
+      for (const key of ["timeSize", "focusTimeSize"]) {
+        config.typography[key] = clamp(Number(config.typography[key]) || DEFAULT_CONFIG.typography[key], 64, 1200);
+      }
       config.typography.millisecondDigits = clamp(Math.round(Number(config.typography.millisecondDigits) || 3), 1, 3);
       config.colors.milliseconds ||= config.colors.accent;
       config.behavior.autoFocus = sourceVersion < 4 ? true : Boolean(config.behavior.autoFocus);
@@ -688,7 +702,11 @@
       Object.keys(DEFAULT_CONFIG.blockStyles).forEach(key => {
         if (!isPlainObject(config.blockStyles[key])) config.blockStyles[key] = {};
         const style = config.blockStyles[key];
-        if (style.fontSize != null) style.fontSize = clamp(Number(style.fontSize) || 16, 12, 320);
+        if (style.fontSize != null) {
+          style.fontSize = key === "time"
+            ? clamp(Number(style.fontSize) || config.typography.timeSize, 64, 1200)
+            : clamp(Number(style.fontSize) || 16, 12, 320);
+        }
         if (style.fontWeight != null) style.fontWeight = clamp(Math.round((Number(style.fontWeight) || 750) / 50) * 50, 400, 900);
         if (style.fontFamily && !["sans", "rounded", "serif", "mono"].includes(style.fontFamily)) delete style.fontFamily;
         if (style.fontColor && !/^#[0-9a-f]{6}$/i.test(style.fontColor)) delete style.fontColor;
@@ -873,7 +891,7 @@
         target.style.fontFamily = style.fontFamily ? familyValue(style.fontFamily) : "";
         target.style.fontWeight = style.fontWeight || (["title", "time"].includes(key) ? state.config.typography.weight : "");
         target.style.color = style.fontColor || (key === "title" ? state.config.colors.title : key === "time" ? state.config.colors.time : "");
-        target.style.fontSize = style.fontSize ? `${style.fontSize}px` : "";
+        if (key !== "time") target.style.fontSize = style.fontSize ? `${style.fontSize}px` : "";
         target.style.backgroundColor = style.background || "";
         const descendants = key === "quick" ? $$(".quick-btn", target)
           : key === "schedule" ? $$(".schedule-chip", target)
@@ -885,6 +903,8 @@
           item.style.fontSize = style.fontSize ? `${style.fontSize}px` : "";
         });
       });
+      elements.root.style.setProperty("--time-size", `${effectiveBlockFontSize("time")}px`);
+      queueTimeFit();
       paintStartButton();
     }
 
@@ -914,7 +934,7 @@
       rootStyle.setProperty("--action-size", `${config.panel.actionButtonSize}px`);
       rootStyle.setProperty("--focus-size", `${config.panel.focusButtonSize}px`);
       rootStyle.setProperty("--title-size", `${config.typography.titleSize}px`);
-      rootStyle.setProperty("--time-size", `${config.typography.timeSize}px`);
+      rootStyle.setProperty("--focus-time-size", `${config.typography.focusTimeSize}px`);
       rootStyle.setProperty("--ms-scale", config.typography.millisecondScale / 100);
       rootStyle.setProperty("--timeup-title-size", `${config.timeup.titleSize}px`);
       rootStyle.setProperty("--timeup-message-size", `${config.timeup.messageSize}px`);
@@ -929,7 +949,6 @@
       $(".progress-track").style.height = `${config.panel.progressHeight}px`;
       elements.progressMeta.classList.toggle("hidden", !config.progress.showText);
       elements.progressMarker.classList.toggle("hidden", !config.progress.showMarker);
-      elements.milliseconds.classList.toggle("hidden", !config.typography.showMilliseconds);
       elements.timerCard.classList.remove("style-soft", "style-border", "style-flat", "style-glass");
       elements.timerCard.classList.add(`style-${config.panel.style}`);
       const activeContinuous = getCurrentContinuousItem();
@@ -946,28 +965,62 @@
       applyBlockStyles();
     }
 
-    function formatTime(milliseconds) {
+    function formatTime(milliseconds, visibility = {}) {
       const safe = Math.max(0, Math.floor(milliseconds));
       const hours = Math.floor(safe / 3600000);
       const minutes = Math.floor((safe % 3600000) / 60000);
       const seconds = Math.floor((safe % 60000) / 1000);
       const ms = safe % 1000;
       const millisecondDigits = clamp(Math.round(Number(state.config.typography.millisecondDigits) || 3), 1, 3);
-      return {
-        main: `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`,
-        ms: `.${String(ms).padStart(3, "0").slice(0, millisecondDigits)}`
-      };
+      const main = [
+        [hours, visibility.showHours],
+        [minutes, visibility.showMinutes],
+        [seconds, visibility.showSeconds]
+      ].filter(([, visible]) => visible !== false)
+        .map(([value]) => String(value).padStart(2, "0"))
+        .join(":");
+      return { main, ms: visibility.showMilliseconds === false ? "" : `.${String(ms).padStart(3, "0").slice(0, millisecondDigits)}` };
+    }
+
+    let timeFitFrame = 0;
+    let timeDisplayShape = "";
+    function queueTimeFit() {
+      if (timeFitFrame) return;
+      timeFitFrame = requestAnimationFrame(() => {
+        timeFitFrame = 0;
+        const { timerCard, timeDisplay } = elements;
+        const cardStyle = getComputedStyle(timerCard);
+        const available = timerCard.clientWidth - parseFloat(cardStyle.paddingLeft) - parseFloat(cardStyle.paddingRight) - 4;
+        timeDisplay.style.removeProperty("--time-fit");
+        if (available <= 0) return;
+        let scale = Math.min(1, available / Math.max(1, timeDisplay.offsetWidth));
+        if (document.body.classList.contains("focus-mode")) {
+          const room = document.documentElement.clientHeight - parseFloat(cardStyle.paddingTop) -
+            parseFloat(cardStyle.paddingBottom) - parseFloat(cardStyle.rowGap) - $("#progressWrap").offsetHeight - 4;
+          scale = Math.min(scale, Math.max(1, room) / Math.max(1, timeDisplay.offsetHeight));
+        }
+        if (scale >= 1) return;
+        const requested = parseFloat(getComputedStyle(timeDisplay).fontSize);
+        timeDisplay.style.setProperty("--time-fit", `${Math.max(1, Math.floor(requested * scale))}px`);
+      });
     }
 
     function renderTime() {
-      const formatted = formatTime(state.remainingMs);
-      elements.timeMain.textContent = formatted.main;
+      const formatted = formatTime(state.remainingMs, state.config.typography);
+      const visibleTime = formatted.main + formatted.ms;
+      elements.timeMain.textContent = formatted.main || (visibleTime ? "" : "—");
       elements.milliseconds.textContent = formatted.ms;
+      elements.milliseconds.classList.toggle("hidden", !formatted.ms);
+      const shape = `${formatted.main.length}:${formatted.ms.length}`;
+      if (shape !== timeDisplayShape) {
+        timeDisplayShape = shape;
+        queueTimeFit();
+      }
       const ratio = state.totalMs > 0 ? clamp(state.remainingMs / state.totalMs, 0, 1) : 0;
       $("#progressWrap").style.setProperty("--progress-ratio", ratio.toFixed(7));
       elements.progressMarker.style.opacity = ratio <= 0 ? "0" : "1";
       elements.progressPercent.textContent = `剩餘${(ratio * 100).toFixed(1)}%`;
-      elements.timeDisplay.setAttribute("aria-label", `剩餘${formatted.main}${state.config.typography.showMilliseconds ? formatted.ms : ""}`);
+      elements.timeDisplay.setAttribute("aria-label", visibleTime ? `剩餘${visibleTime}` : "倒數時間已隱藏");
     }
 
     function renderQuickButtons() {
@@ -1089,7 +1142,7 @@
         { kind: "behavior", key: "autoFocus", label: "開始時進入全螢幕倒數畫面", checked: state.config.behavior.autoFocus, tab: "appearance", target: "autoFocus" },
         { kind: "behavior", key: "pauseOnFocusExit", label: "退出全螢幕倒數時暫停倒數", checked: state.config.behavior.pauseOnFocusExit, tab: "appearance", target: "pauseOnFocusExit" },
         { kind: "behavior", key: "flashEnabled", label: "歸零時畫面閃爍", checked: state.config.behavior.flashEnabled, tab: "appearance", target: "flashEnabled" },
-        { kind: "typography", key: "showMilliseconds", label: "顯示毫秒", checked: state.config.typography.showMilliseconds, tab: "appearance", target: "showMilliseconds" },
+        ...TIME_DISPLAY_OPTIONS.map(([key, label]) => ({ kind: "typography", key, label, checked: state.config.typography[key], tab: "appearance", target: key })),
         { kind: "progress", key: "showText", label: "顯示進度條下方文字", checked: state.config.progress.showText, tab: "appearance", target: "showProgressText" },
         { kind: "progress", key: "showMarker", label: "顯示進度條尾端圓形圖示", checked: state.config.progress.showMarker, tab: "appearance", target: "showProgressMarker" },
         { kind: "continuous", key: "enabled", label: "連續倒數功能", checked: state.config.continuous.enabled, tab: "continuous", target: "continuousEnabled" },
@@ -1191,9 +1244,10 @@
       setValue("fontFamily", config.typography.family);
       setValue("fontWeight", config.typography.weight);
       setValue("titleSize", config.typography.titleSize);
-      setValue("timeSize", config.typography.timeSize);
+      setValue("timeSize", effectiveBlockFontSize("time"));
+      setValue("focusTimeSize", config.typography.focusTimeSize);
       setValue("millisecondScale", config.typography.millisecondScale);
-      setChecked("showMilliseconds", config.typography.showMilliseconds);
+      TIME_DISPLAY_OPTIONS.forEach(([key]) => setChecked(key, config.typography[key]));
       setValue("millisecondDigits", config.typography.millisecondDigits);
       setValue("backgroundColor", config.colors.background);
       setValue("panelColor", config.colors.panel);
@@ -1244,7 +1298,8 @@
       setValue("endPlaybackRate", config.sound.endPlaybackRate);
       updateOutput("fontWeightValue", config.typography.weight);
       updateOutput("titleSizeValue", `${config.typography.titleSize}px`);
-      updateOutput("timeSizeValue", `${config.typography.timeSize}px`);
+      updateOutput("timeSizeValue", `${effectiveBlockFontSize("time")}px`);
+      updateOutput("focusTimeSizeValue", `${config.typography.focusTimeSize}px`);
       updateOutput("millisecondScaleValue", `${config.typography.millisecondScale}%`);
       updateOutput("panelRadiusValue", `${config.panel.radius}px`);
       updateOutput("panelWidthValue", `${config.panel.width}%`);
@@ -1272,8 +1327,10 @@
       ],
       time: [
         { label: "數字顏色", tab: "appearance", target: "timeColor" }, { label: "毫秒顏色", tab: "appearance", target: "millisecondColor" },
-        { label: "數字大小", tab: "appearance", target: "timeSize" }, { label: "毫秒比例", tab: "appearance", target: "millisecondScale" },
-        { label: "毫秒位數", tab: "appearance", target: "millisecondDigits" }, { label: "顯示毫秒", tab: "appearance", target: "showMilliseconds" }
+        { label: "一般畫面數字大小", tab: "appearance", target: "timeSize" }, { label: "全螢幕數字大小", tab: "appearance", target: "focusTimeSize" },
+        { label: "毫秒比例", tab: "appearance", target: "millisecondScale" },
+        { label: "毫秒位數", tab: "appearance", target: "millisecondDigits" },
+        ...TIME_DISPLAY_OPTIONS.map(([target, label]) => ({ label, tab: "appearance", target }))
       ],
       progress: [
         { label: "進度條粗細", tab: "appearance", target: "progressHeight" }, { label: "進度底色", tab: "appearance", target: "progressTrackColor" },
@@ -1337,6 +1394,8 @@
       elements.contextTitle.textContent = `${selectedLabels[key] || "區塊"}快捷設定`;
       elements.contextFontColor.value = effectiveBlockFontColor(key);
       elements.contextFontSize.value = Math.round(effectiveBlockFontSize(key));
+      elements.contextFontSize.min = key === "time" ? 64 : 12;
+      elements.contextFontSize.max = key === "time" ? 1200 : 320;
       elements.contextFontFamily.value = style.fontFamily || state.config.typography.family;
       elements.contextFontWeight.value = style.fontWeight || state.config.typography.weight;
       elements.contextMoveX.value = state.config.positions[key].x;
@@ -1364,7 +1423,8 @@
     function updateContextStyle() {
       const style = state.config.blockStyles[state.selectedKey] ||= {};
       style.fontColor = elements.contextFontColor.value;
-      style.fontSize = clamp(Number(elements.contextFontSize.value) || effectiveBlockFontSize(state.selectedKey), 12, 320);
+      const size = Number(elements.contextFontSize.value) || effectiveBlockFontSize(state.selectedKey);
+      style.fontSize = state.selectedKey === "time" ? clamp(size, 64, 1200) : clamp(size, 12, 320);
       style.fontFamily = elements.contextFontFamily.value;
       style.fontWeight = clamp(Math.round((Number(elements.contextFontWeight.value) || state.config.typography.weight) / 50) * 50, 400, 900);
       style.background = elements.contextBackgroundTransparent.checked ? "transparent" : elements.contextBackgroundColor.value;
@@ -1372,6 +1432,7 @@
       updateSelectedPosition("x", elements.contextMoveX.value);
       updateSelectedPosition("y", elements.contextMoveY.value);
       applyBlockStyles();
+      if (state.selectedKey === "time") syncForm();
       scheduleSave();
     }
 
@@ -1619,6 +1680,7 @@
       resumeCountdown();
       setEditing(false);
       document.body.classList.add("focus-mode");
+      queueTimeFit();
       if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
         try {
           document.documentElement.requestFullscreen()
@@ -1645,6 +1707,7 @@
     function exitFocusMode() {
       clearTimeout(state.focusListenerTimer);
       document.body.classList.remove("focus-mode");
+      queueTimeFit();
       document.removeEventListener("pointerdown", exitFocusFromTap, true);
     }
 
@@ -2845,7 +2908,11 @@
         ["fontFamily", "change", value => state.config.typography.family = value],
         ["fontWeight", "input", value => state.config.typography.weight = Number(value)],
         ["titleSize", "input", value => state.config.typography.titleSize = Number(value)],
-        ["timeSize", "input", value => state.config.typography.timeSize = Number(value)],
+        ["timeSize", "input", value => {
+          state.config.typography.timeSize = Number(value);
+          delete state.config.blockStyles.time.fontSize;
+        }],
+        ["focusTimeSize", "input", value => state.config.typography.focusTimeSize = Number(value)],
         ["millisecondScale", "input", value => state.config.typography.millisecondScale = Number(value)],
         ["millisecondDigits", "change", value => state.config.typography.millisecondDigits = clamp(Number(value) || 3, 1, 3)],
         ["backgroundColor", "input", value => state.config.colors.background = value],
@@ -2897,7 +2964,12 @@
         renderFeatureList(); scheduleSave();
       });
       $("#flashEnabled").addEventListener("change", event => { state.config.behavior.flashEnabled = event.target.checked; renderFeatureList(); scheduleSave(); });
-      $("#showMilliseconds").addEventListener("change", event => { state.config.typography.showMilliseconds = event.target.checked; applyAppearance(); renderTime(); renderFeatureList(); scheduleSave(); });
+      TIME_DISPLAY_OPTIONS.forEach(([key]) => {
+        document.getElementById(key).addEventListener("change", event => {
+          state.config.typography[key] = event.target.checked;
+          renderTime(); renderFeatureList(); scheduleSave();
+        });
+      });
       $("#showProgressText").addEventListener("change", event => { state.config.progress.showText = event.target.checked; applyAppearance(); renderFeatureList(); scheduleSave(); });
       $("#showProgressMarker").addEventListener("change", event => { state.config.progress.showMarker = event.target.checked; applyAppearance(); renderFeatureList(); scheduleSave(); });
       $("#continuousEnabled").addEventListener("change", event => {
@@ -2974,7 +3046,7 @@
       });
       $("#contextResetStyleButton").addEventListener("click", () => {
         state.config.blockStyles[state.selectedKey] = {};
-        applyBlockStyles(); syncContextToolbar(); scheduleSave(); showToast("已清除個別樣式");
+        applyBlockStyles(); syncForm(); syncContextToolbar(); scheduleSave(); showToast("已清除個別樣式");
       });
       $("#resetButton").addEventListener("click", () => {
         if (!confirm("確定要恢復所有預設設定？自訂音訊與提醒規則也會移除。")) return;
@@ -3146,7 +3218,10 @@
         state.config.behavior[input.dataset.featureKey] = input.checked;
         if (input.dataset.featureKey === "pauseOnFocusExit" && !input.checked && state.paused) resumeCountdown();
       }
-      else if (kind === "typography") state.config.typography[input.dataset.featureKey] = input.checked;
+      else if (kind === "typography") {
+        state.config.typography[input.dataset.featureKey] = input.checked;
+        renderTime();
+      }
       else if (kind === "progress") state.config.progress[input.dataset.featureKey] = input.checked;
       else if (kind === "continuous") state.config.continuous[input.dataset.featureKey] = input.checked;
       else if (kind === "quick") {
@@ -3364,6 +3439,9 @@
       state.totalMs = Math.max(state.remainingMs, 1);
       applyAllConfig();
       bindEvents();
+      if (typeof ResizeObserver === "function") new ResizeObserver(queueTimeFit).observe(elements.timerCard);
+      window.addEventListener("resize", queueTimeFit);
+      document.fonts?.ready.then(queueTimeFit);
       const storageSettings = readStorageSettings();
       state.cloud = { url: storageSettings.url, key: storageSettings.key };
       state.cloudRev = storageSettings.rev;
